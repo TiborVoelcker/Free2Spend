@@ -13,13 +13,6 @@ python3 -m ruff check . && python3 -m ruff format .
 
 There are no runtime dependencies. `pytest` and `ruff` are the only dev ones.
 
-## Working with review comments
-
-**Never resolve a review comment yourself.** Push back on it, or change the code,
-or both — then say what you did and leave the thread open. Whether the issue is
-actually fixed is the reviewer's call, not yours, and resolving it is how that
-call gets taken away from them.
-
 ## Conventions that are not obvious from any one file
 
 - **Money is `int` cents.** Never float, never `Decimal`. Rounding is then an
