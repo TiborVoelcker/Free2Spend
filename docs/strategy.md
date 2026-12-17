@@ -79,6 +79,18 @@ Every real transaction gets a class:
 | **pocket payment** | reduces that pocket | **permanent** offset |
 | **transfer** | between two tracked accounts; no effect | balance unaffected either way |
 
+**Required means a decision already taken.** Something is required not because
+it is contractual or predictable, but because cutting it would cost more than
+the money it frees. Rent qualifies; so does a phone contract you are not willing
+to downgrade. That is a judgement about willingness to trade, and it is why the
+split is self-maintaining: required spending is never re-forecast, only
+reclassified on the rare occasion that your willingness changes.
+
+It also means the required list is a record of decisions, so the only useful
+review of it is "do I still agree with these", not "what are they" — a question
+worth asking once a year, when the value of money to you has changed, and not
+before.
+
 The required/fun split is a **display concern only**. It affects what the number
 reads *during* the period and nothing else — `free-to-spend = balance − pockets`
 does not contain the split, so a misclassification is completely erased at
@@ -88,6 +100,34 @@ Pocket payments are different and must be right. If the €600 insurance debit i
 not recorded as drawing down the insurance pocket, that pocket stays €600 too
 full forever and free-to-spend is permanently €600 lower. Correctness effort
 belongs here, not in the fun/required split.
+
+### 2.5 Labels are not limits
+
+Envelope budgeting cannot separate the two: labelling a purchase "clothes"
+*means* creating a clothes budget, and that budget constrains you. That is why
+it fails on things that are genuinely needed but impossible to forecast — it
+demands a number you cannot produce and then holds you to it.
+
+Here they are separate, and the separation is free:
+
+- **One limit.** Free-to-spend, derived from `balance − pockets`.
+- **Any number of labels**, attached to transactions, participating in nothing.
+
+A label does not enter the arithmetic, so it has no target, no budget and no
+effect on any figure. It exists to be read afterwards, to answer "is my fun
+money going where I would choose" — a question the single number cannot answer
+and which the pocket test deliberately does not turn into pockets.
+
+Three rules keep labels from becoming envelopes by the back door:
+
+1. **A label never gets a number.** The moment it has a target it is a pocket,
+   and §3 decides whether it should be one. Hobbies fail that test, so they stay
+   a label permanently.
+2. **Unlabelled is valid.** An unlabelled fun transaction still counts correctly
+   against free-to-spend. The report is approximate; the number never is. This
+   is what keeps labelling cheap, and it is the property envelope budgeting
+   cannot have.
+3. **Few labels, pruned.** Six is plenty. A seventh means retiring one.
 
 ---
 
@@ -171,15 +211,32 @@ by hand with a virtual transaction. The app shows how full it is against its tar
   A buffer pocket needs no separate real account, and a real savings account
   needs no pocket.
 
-Savings can be done either way, and it is the user's choice:
+**Tracked or hidden answers one question, pockets answer another**, and
+conflating them is what makes an account look like savings when it is only
+earning interest:
 
-- **A savings pocket.** The money stays in the tracked account but is reserved, so
-  it is deducted from free-to-spend. Nothing has to leave the bank.
-- **A real transfer to a hidden savings account.** It leaves the balance, so it is
-  deducted for free, with no pocket to maintain.
+| Question | Answered by |
+|---|---|
+| Can I still spend it? | tracked or hidden |
+| Have I decided not to? | pocket or no pocket |
 
-Both deduct savings before the residual, which is the point. The pocket is easier
-to change your mind about; the real transfer is harder to raid.
+An instant-access savings account is **tracked**. Moving money into it is a
+transfer and changes no figure, which is correct: the money is still spendable,
+it has only stopped being idle. Treating such a sweep as spending would punish
+good cash management and put a cliff in the one number that has to be
+trustworthy — and the sweeps are large and irregular, so the cliff would be too.
+
+A broker account is **hidden**. Buying shares is a required expense and
+free-to-spend falls, which is also correct: the money has genuinely left
+spending.
+
+Committing part of a tracked savings account is then a **savings pocket**: the
+money stays where it is, earning what it earns, but is reserved and so deducted
+from free-to-spend.
+
+The point of splitting the two axes is that the cost attaches to the commitment
+and not to which account the money sits in. Chasing a better rate is free;
+deciding not to spend is what costs you.
 
 ### 4.5 Pocket underfunding
 
@@ -296,8 +353,9 @@ The official names. Used in the docs, the UI, and the code.
 |---|---|
 | **Transaction** | a real bank transaction, imported |
 | **Class** | what a transaction is: required, fun, pocket payment, or transfer |
-| **Required** | the default; does not touch free-to-spend |
+| **Required** | the default; does not touch free-to-spend. Something you have already decided not to cut |
 | **Fun** | paid out of free-to-spend |
+| **Label** | a word on a fun transaction, for reading later. Never has a number (§2.5) |
 | **Pocket payment** | a real transaction that draws down a pocket |
 | **Transfer** | movement between two tracked accounts; no effect on anything |
 | **Virtual transaction** | a movement of money between pockets and free-to-spend that has no counterpart at the bank |

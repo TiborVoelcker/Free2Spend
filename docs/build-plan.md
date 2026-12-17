@@ -126,6 +126,15 @@ including at least one period where a pocket depletes.
 free-to-spend — served as static files by FastAPI. Containerised and running on
 the home server, reachable on the LAN. PWA manifest so it installs.
 
+**Also here: an `account` on transactions and anchors.** A second tracked account
+is wanted sooner than this plan assumed, because an instant-access savings
+account belongs inside the balance (`strategy.md` §4.4). The engine currently has
+no account on either type, and `balance_before` takes the latest anchor across
+all of them, so two accounts would silently give one account's anchor plus both
+accounts' transactions. `reconcile` would not rescue it either — it would report
+discrepancies constantly, which reads as data loss. Balances have to be computed
+per account and summed.
+
 **Proves:** the whole stack end to end, and whether the number is actually
 reachable fast enough to consult at a till.
 
@@ -145,6 +154,32 @@ permanent consequences.
 
 **Done when:** marking a transaction as fun visibly moves remaining free-to-spend,
 and assigning one to a pocket draws that pocket down.
+
+---
+
+## M5.5 — Seeing more than the number
+
+**Goal:** answer the questions the single number cannot.
+
+**Build:**
+
+- **Labels on fun transactions** (`strategy.md` §2.5). A word, no number, never a
+  target. Unlabelled stays valid, suggested from the counterparty where one
+  repeats, and six labels is the ceiling.
+- **A capacity view:** the drift of the free-to-spend balance across periods.
+  That is the money you are systematically not spending, and so the honest answer
+  to "can I invest more" and "how much can I give away".
+
+**Proves:** that composition can be seen without anything being constrained.
+
+**Done when:** you can say where your fun money went last quarter, and what your
+sustainable surplus is, without either figure having been budgeted.
+
+*The capacity view needs nothing new* — the data exists from M2 — so it can land
+at any point. Labels need classification, hence the position.
+
+**Not yet:** no targets on labels, ever. That is the slope back to envelope
+budgeting, and the whole reason this system is cheap to run.
 
 ---
 
